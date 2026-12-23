@@ -1,15 +1,15 @@
 {
- "versionCode": 10907,
- "versionName": "1.9.7",
- "published": "2026-12-08",
+ "versionCode": 10908,
+ "versionName": "1.9.8",
+ "published": "2026-12-23",
  "notes": [
-  "TUN-мост hev-socks5-tunnel обновлён до 2.21.0 — автоматически. Что нового: https://github.com/heiher/hev-socks5-tunnel/releases/tag/2.21.0"
+  "Ядро Xray обновлено до v26.12.22 — автоматически, сразу после выхода. Что нового в ядре: https://github.com/XTLS/Xray-core/releases/tag/v26.12.22"
  ],
  "assets": {
   "arm64-v8a": {
-   "url": "https://github.com/atomicpel/locman/releases/download/android-v1.9.7/Locman-1.9.7-arm64-v8a.apk",
-   "sha256": "99954a2d39d4a8618fd6541d434e1866afe0a23f61d57e424dd3b761e591a4f0",
-   "size": 28599789
+   "url": "https://github.com/atomicpel/locman/releases/download/android-v1.9.8/Locman-1.9.8-arm64-v8a.apk",
+   "sha256": "2ed46e3a4f1bbc05c59ed791166cc9e550226af3973a8c643fdc047406513b24",
+   "size": 29434599
   },
   "windows-x64": {
    "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.8/Locman-1.9.8-windows-x64-setup.exe",
