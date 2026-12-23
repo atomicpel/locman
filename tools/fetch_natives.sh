@@ -5,7 +5,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ABIS="${ABIS:-arm64-v8a}"
-XRAY_LIB_VERSION="${XRAY_LIB_VERSION:-v26.11.9}"
+XRAY_LIB_VERSION="${XRAY_LIB_VERSION:-v26.12.22}"
 # Коммит тега hev-socks5-tunnel — сборка идёт только из него.
 HEV_COMMIT="74a76b9eca60f34b72f333f8664d353a0c9adf20"
 HEV_VERSION="${HEV_VERSION:-2.21.0}"

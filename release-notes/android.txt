@@ -1,1 +1,1 @@
-TUN-мост hev-socks5-tunnel обновлён до 2.21.0 — автоматически. Что нового: https://github.com/heiher/hev-socks5-tunnel/releases/tag/2.21.0
+Ядро Xray обновлено до v26.12.22 — автоматически, сразу после выхода. Что нового в ядре: https://github.com/XTLS/Xray-core/releases/tag/v26.12.22
