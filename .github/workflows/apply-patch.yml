@@ -1,0 +1,28 @@
+name: Применить патч
+
+on:
+  push:
+    branches: [main]
+    paths: ['locman-stability.patch']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Патч в ветку ci/stability и запуск сборки
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git apply --index locman-stability.patch
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Стабильность: копия настроек, меньше одновременных проверок"
+          git push --force origin HEAD:refs/heads/ci/stability
+          gh workflow run build.yml --ref ci/stability
