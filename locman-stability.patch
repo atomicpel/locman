@@ -1,0 +1,105 @@
+diff --git a/lib/data/files.dart b/lib/data/files.dart
+index c5d076b..8978f36 100644
+--- a/lib/data/files.dart
++++ b/lib/data/files.dart
+@@ -18,8 +18,11 @@ class Files {
+     }
+   }
+ 
+-  Future<Map<String, dynamic>?> readJson(String name) async {
+-    final text = await readText(name);
++  /// Испорченный или пропавший файл читается из копии прошлой записи (.bak).
++  Future<Map<String, dynamic>?> readJson(String name) async =>
++      _decode(await readText(name)) ?? _decode(await readText('$name.bak'));
++
++  Map<String, dynamic>? _decode(String? text) {
+     if (text == null) return null;
+     try {
+       final v = jsonDecode(text);
+@@ -29,18 +32,32 @@ class Files {
+     }
+   }
+ 
+-  Future<void> writeText(String name, String text) async {
++  final Map<String, Future<void>> _queue = {};
++
++  /// Записи одного файла идут строго по очереди: временный файл у них общий.
++  Future<void> writeText(String name, String text) {
++    final next = (_queue[name] ?? Future<void>.value()).then((_) => _write(name, text));
++    _queue[name] = next.catchError((_) {});
++    return next;
++  }
++
++  Future<void> _write(String name, String text) async {
+     final f = file(name);
+     await f.parent.create(recursive: true);
+     final tmp = File('${f.path}.tmp');
+     await tmp.writeAsString(text, flush: true);
++    // В копию идёт только целый JSON, чтобы мусор не затёр хорошую копию.
++    if (name.endsWith('.json') && _decode(await readText(name)) != null) {
++      await f.copy('${f.path}.bak');
++    }
+     await tmp.rename(f.path);
+   }
+ 
+   Future<void> writeJson(String name, Object value) => writeText(name, jsonEncode(value));
+ 
+   Future<void> delete(String name) async {
+-    final f = file(name);
+-    if (await f.exists()) await f.delete();
++    for (final f in [file(name), file('$name.bak')]) {
++      if (await f.exists()) await f.delete();
++    }
+   }
+ }
+diff --git a/lib/state.dart b/lib/state.dart
+index 6b41fb2..243fd4f 100644
+--- a/lib/state.dart
++++ b/lib/state.dart
+@@ -418,7 +418,7 @@ class AppState extends ChangeNotifier {
+   int _seekGen = 0;
+ 
+   /// Сколько TCP-проверок одновременно. В эмуляторе меньше: его сеть (slirp) захлёбывается.
+-  int _tcpParallel = 96;
++  int _tcpParallel = 32;
+   int _poolLimit = 240;
+   bool _skipTcp = false;
+   Timer? _toastTimer;
+@@ -1911,6 +1911,10 @@ class AppState extends ChangeNotifier {
+         .run(() => (_netGates[net] ??= _Gate(2)).run(task));
+   }
+ 
++  /// На Windows каждая проверка — отдельный процесс xray.exe: больше нескольких сразу
++  /// перегружают компьютер, и живые узлы не успевают ответить.
++  int get _realLimit => Native.win ? min(probeMeta[probe]!.$2, 6) : probeMeta[probe]!.$2;
++
+   /// [gate] — общий ограничитель проверок; берётся уже внутри очереди к серверу,
+   /// чтобы ожидание одного сервера не занимало места других.
+   Future<int> _measure(ProxyNode n, String config, {_Gate? gate}) => _gentle(n, () {
+@@ -2107,7 +2111,7 @@ class AppState extends ChangeNotifier {
+     // Конвейер: TCP-проверка и настоящая проверка идут одновременно, а не по очереди.
+     // Один сервер (адрес:порт) пингуем по TCP один раз, даже если он в списке много раз.
+     final tcpCache = <String, Future<int>>{};
+-    final real = _Gate(probeMeta[probe]!.$2);
++    final real = _Gate(_realLimit);
+     await _pool(list, _tcpParallel, (n) async {
+       if (stopped()) return;
+       // Узел, к которому подключены, проверяем через сам туннель — второе подключение
+@@ -2497,7 +2501,7 @@ class AppState extends ChangeNotifier {
+     huntStatus = 'Ищем узел быстрее: 0 из ${cands.length}';
+     notifyListeners();
+     final delays = <ProxyNode, int>{};
+-    final gate = _Gate(probeMeta[probe]!.$2);
++    final gate = _Gate(_realLimit);
+     await _pool(cands, 32, (n) async {
+       if (stale()) return;
+       if (!n.coreOnly && !_tcpBlind && await Net.tcping(n.address, n.port, timeout: const Duration(milliseconds: 1500)) < 0) {
+@@ -2898,7 +2902,7 @@ class AppState extends ChangeNotifier {
+     notifyListeners();
+     _smokeSink?.call('seek pool=${pool.length}');
+     final done = Completer<ProxyNode?>();
+-    final gate = _Gate(probeMeta[probe]!.$2);
++    final gate = _Gate(_realLimit);
+     final paths = _Gate(3);
+     final partial = <ProxyNode, int>{};
+     final noData = <ProxyNode>[];
