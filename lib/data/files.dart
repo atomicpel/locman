@@ -18,8 +18,11 @@ class Files {
     }
   }
 
-  Future<Map<String, dynamic>?> readJson(String name) async {
-    final text = await readText(name);
+  /// Испорченный или пропавший файл читается из копии прошлой записи (.bak).
+  Future<Map<String, dynamic>?> readJson(String name) async =>
+      _decode(await readText(name)) ?? _decode(await readText('$name.bak'));
+
+  Map<String, dynamic>? _decode(String? text) {
     if (text == null) return null;
     try {
       final v = jsonDecode(text);
@@ -29,18 +32,32 @@ class Files {
     }
   }
 
-  Future<void> writeText(String name, String text) async {
+  final Map<String, Future<void>> _queue = {};
+
+  /// Записи одного файла идут строго по очереди: временный файл у них общий.
+  Future<void> writeText(String name, String text) {
+    final next = (_queue[name] ?? Future<void>.value()).then((_) => _write(name, text));
+    _queue[name] = next.catchError((_) {});
+    return next;
+  }
+
+  Future<void> _write(String name, String text) async {
     final f = file(name);
     await f.parent.create(recursive: true);
     final tmp = File('${f.path}.tmp');
     await tmp.writeAsString(text, flush: true);
+    // В копию идёт только целый JSON, чтобы мусор не затёр хорошую копию.
+    if (name.endsWith('.json') && _decode(await readText(name)) != null) {
+      await f.copy('${f.path}.bak');
+    }
     await tmp.rename(f.path);
   }
 
   Future<void> writeJson(String name, Object value) => writeText(name, jsonEncode(value));
 
   Future<void> delete(String name) async {
-    final f = file(name);
-    if (await f.exists()) await f.delete();
+    for (final f in [file(name), file('$name.bak')]) {
+      if (await f.exists()) await f.delete();
+    }
   }
 }

@@ -418,7 +418,7 @@ class AppState extends ChangeNotifier {
   int _seekGen = 0;
 
   /// Сколько TCP-проверок одновременно. В эмуляторе меньше: его сеть (slirp) захлёбывается.
-  int _tcpParallel = 96;
+  int _tcpParallel = 32;
   int _poolLimit = 240;
   bool _skipTcp = false;
   Timer? _toastTimer;
@@ -1911,6 +1911,10 @@ class AppState extends ChangeNotifier {
         .run(() => (_netGates[net] ??= _Gate(2)).run(task));
   }
 
+  /// На Windows каждая проверка — отдельный процесс xray.exe: больше нескольких сразу
+  /// перегружают компьютер, и живые узлы не успевают ответить.
+  int get _realLimit => Native.win ? min(probeMeta[probe]!.$2, 6) : probeMeta[probe]!.$2;
+
   /// [gate] — общий ограничитель проверок; берётся уже внутри очереди к серверу,
   /// чтобы ожидание одного сервера не занимало места других.
   Future<int> _measure(ProxyNode n, String config, {_Gate? gate}) => _gentle(n, () {
@@ -2107,7 +2111,7 @@ class AppState extends ChangeNotifier {
     // Конвейер: TCP-проверка и настоящая проверка идут одновременно, а не по очереди.
     // Один сервер (адрес:порт) пингуем по TCP один раз, даже если он в списке много раз.
     final tcpCache = <String, Future<int>>{};
-    final real = _Gate(probeMeta[probe]!.$2);
+    final real = _Gate(_realLimit);
     await _pool(list, _tcpParallel, (n) async {
       if (stopped()) return;
       // Узел, к которому подключены, проверяем через сам туннель — второе подключение
@@ -2497,7 +2501,7 @@ class AppState extends ChangeNotifier {
     huntStatus = 'Ищем узел быстрее: 0 из ${cands.length}';
     notifyListeners();
     final delays = <ProxyNode, int>{};
-    final gate = _Gate(probeMeta[probe]!.$2);
+    final gate = _Gate(_realLimit);
     await _pool(cands, 32, (n) async {
       if (stale()) return;
       if (!n.coreOnly && !_tcpBlind && await Net.tcping(n.address, n.port, timeout: const Duration(milliseconds: 1500)) < 0) {
@@ -2898,7 +2902,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
     _smokeSink?.call('seek pool=${pool.length}');
     final done = Completer<ProxyNode?>();
-    final gate = _Gate(probeMeta[probe]!.$2);
+    final gate = _Gate(_realLimit);
     final paths = _Gate(3);
     final partial = <ProxyNode, int>{};
     final noData = <ProxyNode>[];
