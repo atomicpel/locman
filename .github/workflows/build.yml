@@ -138,7 +138,7 @@ jobs:
           tail -n 300 report/build.txt > report/build-tail.txt 2>/dev/null || true
           rm -f report/build.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report
@@ -166,7 +166,7 @@ jobs:
             sleep 10
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locman-apk
           path: dist/*.apk
@@ -249,14 +249,14 @@ jobs:
           tail -n 300 report/build.txt > report/build-tail.txt 2>/dev/null || true
           rm -f report/build.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report-windows
           path: report
           retention-days: 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locman-windows
           path: dist/*
@@ -368,14 +368,14 @@ jobs:
           ls -la dist7
           (cd dist7 && sha256sum * | tee ../report7/sha256.txt)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report-win7
           path: report7
           retention-days: 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: locman-win7
           path: dist7/*
