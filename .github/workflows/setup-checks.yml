@@ -1,0 +1,175 @@
+name: Проверки, источники и задачи
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/setup-checks.yml']
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Тест ядра, новые источники, задачи
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cat > /tmp/edit.py <<'PY'
+          import json, pathlib
+
+          test = r"""// Конфиги приложения обязано принимать то ядро Xray, что закреплено в tools/fetch_natives.sh.
+          import 'dart:convert';
+          import 'dart:io';
+
+          import 'package:flutter_test/flutter_test.dart';
+          import 'package:locman/core/link_parser.dart';
+          import 'package:locman/core/xray_config.dart';
+
+          void main() {
+            test('ядро Xray принимает конфиги всех протоколов', () async {
+              final version = Platform.environment['XRAY_VERSION'] ??
+              RegExp(r'XRAY_LIB_VERSION:-(v[0-9.]+)')
+                  .firstMatch(File('tools/fetch_natives.sh').readAsStringSync())!
+                  .group(1)!;
+              final dir = Directory.systemTemp.createTempSync('xray');
+              Future<void> run(String cmd, List<String> args) async {
+                final r = await Process.run(cmd, args);
+                expect(r.exitCode, 0, reason: '$cmd: ${r.stdout}${r.stderr}');
+              }
+
+              await run('curl', [
+                '-sSfL', '--retry', '3', '-o', '${dir.path}/x.zip',
+                'https://github.com/XTLS/Xray-core/releases/download/$version/Xray-linux-64.zip',
+              ]);
+              await run('unzip', ['-oq', '${dir.path}/x.zip', 'xray', '-d', dir.path]);
+
+              const id = '11111111-2222-3333-4444-555555555555';
+              const reality = 'security=reality&sni=example.com&fp=chrome&pbk=Z84J2IelR9ch3k8VtlVhhs5ycBUlXA7wHBWcBrjqnAw&sid=ab';
+              const tls = 'security=tls&sni=example.com';
+              final vmess = base64.encode(utf8.encode(jsonEncode(
+                  {'v': '2', 'add': 'a.example.com', 'port': '443', 'id': id, 'net': 'ws', 'tls': 'tls', 'path': '/'})));
+              final links = [
+                'vless://$id@a.example.com:443?$reality&flow=xtls-rprx-vision&type=tcp#a',
+                'vless://$id@a.example.com:443?$reality&type=xhttp&path=/x&mode=auto#a',
+                'vless://$id@a.example.com:443?$reality&type=grpc&serviceName=s#a',
+                'vless://$id@a.example.com:443?$tls&type=ws&path=/&host=a.example.com#a',
+                'vless://$id@a.example.com:443?$tls&type=httpupgrade&path=/#a',
+                'vmess://$vmess',
+                'trojan://pw@a.example.com:443?$tls#a',
+                'ss://${base64.encode(utf8.encode('aes-128-gcm:pw'))}@a.example.com:443#a',
+                'hy2://pw@a.example.com:443?sni=example.com#a',
+              ];
+              const local = LocalProxy(socksPort: 10801, httpPort: 10802, user: 'u', pass: 'p');
+              for (final link in links) {
+                final node = LinkParser.parse(link);
+                expect(node, isNotNull, reason: link);
+                for (final config in [
+                  XrayConfig.build(node!, forTest: true),
+                  XrayConfig.build(node, local: local, fragment: true, joinConns: true),
+                ]) {
+                  final file = File('${dir.path}/c.json')..writeAsStringSync(config);
+                  await run('${dir.path}/xray', ['run', '-test', '-c', file.path]);
+                }
+              }
+              dir.deleteSync(recursive: true);
+            }, skip: !Platform.isLinux, timeout: const Timeout(Duration(minutes: 5)));
+          }
+          """
+          pathlib.Path('test/xray_core_test.dart').write_text(test, encoding='utf-8')
+
+          p = pathlib.Path('catalog/sources.json')
+          d = json.loads(p.read_text(encoding='utf-8'))
+          def add(i, title, author, repo, path, mode, text, optional=False):
+              if any(s['id'] == i for s in d['sources']):
+                  return
+              s = {'id': i, 'title': title, 'author': author, 'homepage': f'https://github.com/{repo}',
+                   'license': 'не указана', 'description': text, 'mode': mode,
+                   'mirrors': [f'https://raw.githubusercontent.com/{repo}/main/{path}',
+                               f'https://cdn.jsdelivr.net/gh/{repo}@main/{path}']}
+              if optional:
+                  s['optional'] = True
+              d['sources'].append(s)
+          add('igareck-cidr-all', 'igareck: белые подсети (все)', 'igareck', 'igareck/vpn-configs-for-russia',
+              'WHITE-CIDR-RU-all.txt', 'white', 'Все конфиги на адресах из белых подсетей.')
+          add('subzio-collection', 'Subzio: большой сборник', 'Subzio', 'Subzio/subzio',
+              'WHITE_LIST_PROXY_COLLECTION.txt', 'white', 'Тысячи узлов. Включайте, если остальных мало.', True)
+          add('nikita29a-23', 'nikita29a: сборник', 'nikita29a', 'nikita29a/FreeProxyList',
+              'mirror/23.txt', 'any', 'Тысячи узлов разных протоколов. Включайте вручную.', True)
+          p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          p = pathlib.Path('tools/catalog.py')
+          s = p.read_text(encoding='utf-8')
+          def sub(old, new):
+              global s
+              assert s.count(old) == 1, old
+              s = s.replace(old, new)
+          sub('    for e in out:\n        e["recommended"] =',
+              '    optional = {c["id"] for c in curated if c.get("optional")}\n    for e in out:\n        e["recommended"] =')
+          sub('("ok", "dead")) or e["id"] in top', '("ok", "dead") and e["id"] not in optional) or e["id"] in top')
+          sub('GITHUB_MAX_REPOS = 40', 'GITHUB_MAX_REPOS = 60')
+          sub('    "topic:vless",\n', '    "topic:vless",\n    "topic:free-vpn-russia",\n    "обход белых списков",\n    "hysteria2 russia subscription",\n')
+          p.write_text(s, encoding='utf-8')
+
+          # Сторож ядра: сначала проверка конфигов на новом ядре, только потом выпуск
+          gate = """
+          def configs_ok(version):
+              import subprocess
+              flutter = "/tmp/flutter/bin/flutter"
+              try:
+                  subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "stable",
+                                  "https://github.com/flutter/flutter", "/tmp/flutter"], check=True)
+                  # этого файла нет в репозитории, а без него тесты не собираются
+                  subprocess.run(["cp", "catalog/catalog.json", "assets/catalog.json"], check=True)
+                  subprocess.run([flutter, "test", "test/xray_core_test.dart"], check=True,
+                                 env=dict(os.environ, XRAY_VERSION=version), timeout=1800)
+                  return True
+              except (OSError, subprocess.SubprocessError) as e:
+                  print(f"Проверка конфигов на {version} не прошла: {e}")
+                  return False
+
+
+          if AUTO and not DRY and "--xray" in bump and not configs_ok(bump[bump.index("--xray") + 1]):
+              text = ("Автообновление не прошло: проверка конфигов на новом ядре завершилась ошибкой. "
+                      "Выпуска не было. Подробности — в журнале «Новые версии ядра».")
+              for number in sorted(set(issues)):
+                  api(f"repos/{REPO}/issues/{number}/comments", {"body": text})
+              bump.clear()
+          emit()
+          """
+          p = pathlib.Path('tools/check_deps.py')
+          s = p.read_text(encoding='utf-8')
+          assert s.count('\nemit()\n') == 1
+          p.write_text(s.replace('\nemit()\n', '\n' + gate), encoding='utf-8')
+
+          # Остальные зависимости: GitHub сам предложит обновления через pull request, сборка их проверит
+          pathlib.Path('.github/dependabot.yml').write_text(
+              'version: 2\nupdates:\n'
+              '  - package-ecosystem: github-actions\n    directory: /\n    schedule:\n      interval: weekly\n'
+              '  - package-ecosystem: pub\n    directory: /\n    schedule:\n      interval: weekly\n', encoding='utf-8')
+          PY
+          python3 /tmp/edit.py
+          git add test catalog/sources.json tools/catalog.py tools/check_deps.py .github/dependabot.yml
+          git commit -qm "Проверка конфигов на ядре Xray, новые источники подписок"
+          git push origin HEAD:main
+
+          gh workflow run build.yml --ref main
+          gh workflow run catalog.yml --ref main
+
+          gh issue create --title 'Проверить 1.9.10 на телефоне и Windows 10' --body 'Видны ли VLESS, сколько узлов отвечает, не сбрасываются ли настройки, не тормозит ли.'
+          gh issue create --title 'Windows 7: конфиги под новое ядро' --body 'Проверить windows7/src/XrayConfig.cs на формат Xray 26.12, после этого поднять ядро в main.'
+          gh issue create --title 'Проверка узлов как в Farvater' --body 'Быстрая и углублённая проверка; переключать узел только при устойчивом преимуществе.'
+          gh issue create --title 'Компактные карточки узлов' --body 'Сделать список узлов плотнее и заметнее выделить текущий.'
+          gh issue create --title 'Разделить lib/state.dart' --body 'Вынести подписки, проверку узлов и подключение в отдельные файлы.'
+
