@@ -1,0 +1,11 @@
+total 55548
+drwxr-xr-x 1 runneradmin 197121        0 Dec 25 08:49 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 25 08:49 ..
+-rw-r--r-- 1 runneradmin 197121    35823 Dec 25 08:49 LICENSE-Locman.txt
+-rw-r--r-- 1 runneradmin 197121     5431 Dec 25 08:49 LICENSE-Wintun.txt
+-rw-r--r-- 1 runneradmin 197121    16725 Dec 25 08:49 LICENSE-Xray.txt
+drwxr-xr-x 1 runneradmin 197121        0 Dec 25 08:49 data
+-rwxr-xr-x 1 runneradmin 197121 21333504 Dec 21 13:55 flutter_windows.dll
+-rwxr-xr-x 1 runneradmin 197121   175104 Dec 25 08:49 locman.exe
+-rwxr-xr-x 1 runneradmin 197121   427552 Dec 25 08:49 wintun.dll
+-rwxr-xr-x 1 runneradmin 197121 34864640 Dec 25 08:49 xray.exe
