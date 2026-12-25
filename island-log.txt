@@ -1,0 +1,23 @@
+SMOKE: start xray=Lib v40, Xray-core v26.11.9 version=0.0.125 tun=hev fragment=true
+SMOKE: log Источники обновлены
+SMOKE: sources zieng2-universal=21 rjsxrd-bypass=2218 igareck-white-mobile=27 telega-ru-whitelist=0(!) rkp-wl=0(!) kfwl-wl=0(!) igareck-black-vless=341 igareck-black-mobile=150 igareck-black-ss=117 telega-for-russia=0(!) kort-ru-sni=1373 rkp-bl=0(!) kfwl-bl=0(!) igareck-cidr-all=32 found-8a461fefce=1044 found-4532cd22cb=327 found-fb41e99dcc=1341 found-78cc9a03ee=299 found-4c8e2b521d=1253 found-b6c29c2ed2=3511
+SMOKE: nodes 9684
+SMOKE: shot home-off
+SMOKE: beat 1 phase=off step=0 checking=0
+SMOKE: log Прокладываем ход
+SMOKE: log Быстрое подключение: Германия — через него недавно шли данные
+SMOKE: bring 64.204.147.108 tun=hev
+SMOKE: log Германия · SS · 150 мс · ЧС
+SMOKE: connected 🌀 CYBERPORTAL | White Keys #400 t.me/rjsxrd SS/TCP kind=black
+SMOKE: beat 2 phase=on step=0 checking=0
+SMOKE: probe true noFrag=0
+SMOKE: ip tunnel=64.204.212.105 direct=3.42.157.146
+SMOKE: log Адрес: 64.204.212.105 · Франкфурт-на-Майне, Гессен, Германия · GTHost
+SMOKE: shot home-on
+SMOKE: shot nodes
+SMOKE: shot sources
+SMOKE: shot about
+SMOKE: shot home-final
+SMOKE: traffic down=1603256 up=29949
+SMOKE: log Отключено · 🌀 CYBERPORTAL | White Keys #400 t.me/rjsxrd
+SMOKE: done

@@ -1,0 +1,25 @@
+SMOKE: start xray=Lib v40, Xray-core v26.11.9 version=0.0.125 tun=xray fragment=true
+SMOKE: log В каталоге новых источников: 9
+SMOKE: log Источники обновлены
+SMOKE: sources zieng2-universal=21 rjsxrd-bypass=2218 igareck-white-mobile=27 telega-ru-whitelist=0(!) rkp-wl=0(!) kfwl-wl=0(!) igareck-black-vless=341 igareck-black-mobile=150 igareck-black-ss=117 telega-for-russia=0(!) kort-ru-sni=1373 rkp-bl=0(!) kfwl-bl=0(!) igareck-cidr-all=32 found-8a461fefce=1044 found-4532cd22cb=327 found-fb41e99dcc=1341 found-78cc9a03ee=299 found-4c8e2b521d=1253 found-b6c29c2ed2=3511
+SMOKE: nodes 9684
+SMOKE: beat 1 phase=off step=0 checking=0
+SMOKE: shot home-off
+SMOKE: log Прокладываем ход
+SMOKE: seek pool=16
+SMOKE: beat 2 phase=seek step=3 checking=0
+SMOKE: bring 40.27.216.36 tun=xray
+SMOKE: log США · SS · 59 мс · ЧС
+SMOKE: connected США SS/TCP kind=black
+SMOKE: probe true noFrag=0
+SMOKE: ip tunnel=45.39.70.33 direct=3.42.157.146
+SMOKE: log Адрес: 45.39.70.33 · Чикаго, Иллинойс, США · Datacamp Limited
+SMOKE: beat 3 phase=on step=0 checking=0
+SMOKE: shot home-on
+SMOKE: shot nodes
+SMOKE: shot sources
+SMOKE: shot about
+SMOKE: shot home-final
+SMOKE: traffic down=256618 up=30933
+SMOKE: log Отключено · США
+SMOKE: done
