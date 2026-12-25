@@ -1,16 +1,15 @@
 {
- "versionCode": 10909,
- "versionName": "1.9.9",
+ "versionCode": 10910,
+ "versionName": "1.9.10",
  "published": "2026-12-25",
  "notes": [
-  "Стабильность: резервная копия настроек и защита от сброса при повреждении файла",
-  "Меньше одновременных проверок узлов: ниже нагрузка, больше найденных серверов"
+  "Исправлено: VLESS, VMess, Trojan и Shadowsocks снова работают с новым ядром Xray"
  ],
  "assets": {
   "arm64-v8a": {
-   "url": "https://github.com/atomicpel/locman/releases/download/android-v1.9.9/Locman-1.9.9-arm64-v8a.apk",
-   "sha256": "7fc8df5de2278c3fca46ee34715902cc1e391f4375c8d184cb62df3b89b2410c",
-   "size": 29434739
+   "url": "https://github.com/atomicpel/locman/releases/download/android-v1.9.10/Locman-1.9.10-arm64-v8a.apk",
+   "sha256": "3b995e39f1d5dbb4acb09d759fd4190120bb9e5c3bb1f68bda9763003c62c0af",
+   "size": 29435338
   },
   "windows-x64": {
    "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.10/Locman-1.9.10-windows-x64-setup.exe",
