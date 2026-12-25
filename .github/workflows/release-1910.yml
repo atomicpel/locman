@@ -1,0 +1,77 @@
+name: Выпуск 1.9.10
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1910.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Исправление, ветки выпуска и запуск сборок
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          cat > /tmp/fix.py <<'PY'
+          import pathlib
+          def sub(p,old,new,count=1):
+              f=pathlib.Path(p); s=f.read_bytes().decode(); crlf='\r\n' in s; s=s.replace('\r\n','\n')
+              assert s.count(old)==count,(p,old,s.count(old))
+              s=s.replace(old,new); f.write_bytes((s.replace('\n','\r\n') if crlf else s).encode())
+          j='lib/core/xray_json.dart'
+          sub(j,"if (!_forbidden.contains(_str(o, 'protocol'))) _strip(o) as Map,","if (!_forbidden.contains(_str(o, 'protocol'))) flatten(_strip(o) as Map<String, dynamic>),")
+          sub(j,"  static const _forbidden = {'loopback', 'dns'};","""  static const _flatProtocols = {'vless', 'vmess', 'trojan', 'shadowsocks', 'socks', 'http'};
+
+            /// Xray 26.12 не принимает «vnext» и «servers»: адрес и учётные данные лежат прямо в settings.
+            static Map<String, dynamic> flatten(Map<String, dynamic> o) {
+              final settings = o['settings'];
+              if (!_flatProtocols.contains(o['protocol']) || settings is! Map) return o;
+              final list = settings['vnext'] ?? settings['servers'];
+              if (list is! List || list.isEmpty || list.first is! Map) return o;
+              final server = Map<String, dynamic>.from(list.first as Map);
+              final users = server.remove('users');
+              return {
+                ...o,
+                'settings': <String, dynamic>{
+                  for (final e in settings.entries)
+                    if (e.key != 'vnext' && e.key != 'servers') e.key.toString(): e.value,
+                  ...server,
+                  if (users is List && users.isNotEmpty && users.first is Map) ...Map<String, dynamic>.from(users.first as Map),
+                },
+              };
+            }
+
+            static const _forbidden = {'loopback', 'dns'};""")
+          c='lib/core/xray_config.dart'
+          sub(c,"final o = _baseOutbound(n, fp);","final o = XrayJsonParser.flatten(_baseOutbound(n, fp));")
+          PY
+          python3 /tmp/fix.py
+          NOTE="Исправлено: VLESS, VMess, Trojan и Shadowsocks снова работают с новым ядром Xray"
+          printf '%s\n' "$NOTE" > release-notes/android.txt
+          printf '%s\n' "$NOTE" > release-notes/windows.txt
+          git add lib release-notes
+          git commit -qm "Новый формат конфигов Xray 26.12, заметки к 1.9.10"
+          git push origin HEAD:main
+
+          git fetch -q origin release/android/v1.9.9
+          git checkout FETCH_HEAD -- tools/fetch_natives.sh tools/natives.sha256 tools/xray-windows.sha256
+          git commit -qm "Ядро v26.12.22, выпуск 1.9.10"
+
+          for p in android windows; do
+            git push origin "HEAD:refs/heads/release/$p/v1.9.10"
+            gh workflow run build.yml --ref "release/$p/v1.9.10"
+          done
