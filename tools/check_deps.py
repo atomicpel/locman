@@ -250,4 +250,27 @@ for title, body, aar_line in found:
             if any("Автообновление не прошло" in (c.get("body") or "") for c in comments):
                 print(f"Автообновление для «{title}» уже не прошло — пропускаю")
                 bump.clear()
+
+def configs_ok(version):
+    import subprocess
+    flutter = "/tmp/flutter/bin/flutter"
+    try:
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "-b", "stable",
+                        "https://github.com/flutter/flutter", "/tmp/flutter"], check=True)
+        # этого файла нет в репозитории, а без него тесты не собираются
+        subprocess.run(["cp", "catalog/catalog.json", "assets/catalog.json"], check=True)
+        subprocess.run([flutter, "test", "test/xray_core_test.dart"], check=True,
+                       env=dict(os.environ, XRAY_VERSION=version), timeout=1800)
+        return True
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"Проверка конфигов на {version} не прошла: {e}")
+        return False
+
+
+if AUTO and not DRY and "--xray" in bump and not configs_ok(bump[bump.index("--xray") + 1]):
+    text = ("Автообновление не прошло: проверка конфигов на новом ядре завершилась ошибкой. "
+            "Выпуска не было. Подробности — в журнале «Новые версии ядра».")
+    for number in sorted(set(issues)):
+        api(f"repos/{REPO}/issues/{number}/comments", {"body": text})
+    bump.clear()
 emit()

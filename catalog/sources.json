@@ -92,7 +92,9 @@
       "license": "не указана",
       "description": "Подписка Анти-РосКомПозор для режима белых списков.",
       "mode": "white",
-      "mirrors": ["https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl"]
+      "mirrors": [
+        "https://hub.mos.ru/rkp/sub-roskompozor/raw/main/wl"
+      ]
     },
     {
       "id": "kfwl-wl",
@@ -102,7 +104,9 @@
       "license": "не указана",
       "description": "Подписка KfWL для режима белых списков.",
       "mode": "white",
-      "mirrors": ["https://hub.mos.ru/kfwl/auto/raw/main/wl"]
+      "mirrors": [
+        "https://hub.mos.ru/kfwl/auto/raw/main/wl"
+      ]
     },
     {
       "id": "bunker-wl",
@@ -112,7 +116,9 @@
       "license": "не указана",
       "description": "Подписка Бункера Кота для режима белых списков.",
       "mode": "white",
-      "mirrors": ["https://hub.mos.ru/akelladejavu/bunker/-/raw/main/WHITE_LIST.txt"]
+      "mirrors": [
+        "https://hub.mos.ru/akelladejavu/bunker/-/raw/main/WHITE_LIST.txt"
+      ]
     },
     {
       "id": "igareck-black-vless",
@@ -187,7 +193,9 @@
       "license": "не указана",
       "description": "Подписка Анти-РосКомПозор для обычных блокировок.",
       "mode": "black",
-      "mirrors": ["https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl"]
+      "mirrors": [
+        "https://hub.mos.ru/rkp/sub-roskompozor/raw/main/bl"
+      ]
     },
     {
       "id": "kfwl-bl",
@@ -197,7 +205,9 @@
       "license": "не указана",
       "description": "Подписка KfWL для обычных блокировок.",
       "mode": "black",
-      "mirrors": ["https://hub.mos.ru/kfwl/auto/raw/main/bl"]
+      "mirrors": [
+        "https://hub.mos.ru/kfwl/auto/raw/main/bl"
+      ]
     },
     {
       "id": "bunker-bl",
@@ -207,7 +217,50 @@
       "license": "не указана",
       "description": "Подписка Бункера Кота для обычных блокировок.",
       "mode": "black",
-      "mirrors": ["https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLACK_LIST.txt"]
+      "mirrors": [
+        "https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLACK_LIST.txt"
+      ]
+    },
+    {
+      "id": "igareck-cidr-all",
+      "title": "igareck: белые подсети (все)",
+      "author": "igareck",
+      "homepage": "https://github.com/igareck/vpn-configs-for-russia",
+      "license": "не указана",
+      "description": "Все конфиги на адресах из белых подсетей.",
+      "mode": "white",
+      "mirrors": [
+        "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
+        "https://cdn.jsdelivr.net/gh/igareck/vpn-configs-for-russia@main/WHITE-CIDR-RU-all.txt"
+      ]
+    },
+    {
+      "id": "subzio-collection",
+      "title": "Subzio: большой сборник",
+      "author": "Subzio",
+      "homepage": "https://github.com/Subzio/subzio",
+      "license": "не указана",
+      "description": "Тысячи узлов. Включайте, если остальных мало.",
+      "mode": "white",
+      "mirrors": [
+        "https://raw.githubusercontent.com/Subzio/subzio/main/WHITE_LIST_PROXY_COLLECTION.txt",
+        "https://cdn.jsdelivr.net/gh/Subzio/subzio@main/WHITE_LIST_PROXY_COLLECTION.txt"
+      ],
+      "optional": true
+    },
+    {
+      "id": "nikita29a-23",
+      "title": "nikita29a: сборник",
+      "author": "nikita29a",
+      "homepage": "https://github.com/nikita29a/FreeProxyList",
+      "license": "не указана",
+      "description": "Тысячи узлов разных протоколов. Включайте вручную.",
+      "mode": "any",
+      "mirrors": [
+        "https://raw.githubusercontent.com/nikita29a/FreeProxyList/main/mirror/23.txt",
+        "https://cdn.jsdelivr.net/gh/nikita29a/FreeProxyList@main/mirror/23.txt"
+      ],
+      "optional": true
     }
   ],
   "discover": [

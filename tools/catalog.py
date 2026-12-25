@@ -61,9 +61,12 @@ GITHUB_QUERIES = [
     "v2ray configs collector",
     "topic:v2ray-config",
     "topic:vless",
+    "topic:free-vpn-russia",
+    "обход белых списков",
+    "hysteria2 russia subscription",
 ]
 GITHUB_FRESH_DAYS = 3
-GITHUB_MAX_REPOS = 40
+GITHUB_MAX_REPOS = 60
 GITHUB_FILES_PER_REPO = 4
 # Имена файлов, похожие на подписки.
 SUB_NAME = re.compile(r"(sub|vless|config|white|black|wl|bl|mix|all|rus|reality|v2ray|base64|merged|nodes|bypass|keys)",
@@ -460,8 +463,9 @@ def main() -> int:
     ranked = sorted((e for e in out if e["origin"] == "found" and e["status"] == "ok" and ru(e)),
                     key=lambda e: (-(e["alive"] or 0.5), -min(e["secure"], 400)))
     top = {e["id"] for e in ranked[:FOUND_RECOMMENDED]}
+    optional = {c["id"] for c in curated if c.get("optional")}
     for e in out:
-        e["recommended"] = (e["origin"] == "curated" and e["status"] in ("ok", "dead")) or e["id"] in top
+        e["recommended"] = (e["origin"] == "curated" and e["status"] in ("ok", "dead") and e["id"] not in optional) or e["id"] in top
 
     for e in out:
         mark = {"ok": "✓", "empty": "∅", "dead": "✗", "stale": "…"}[e["status"]]
