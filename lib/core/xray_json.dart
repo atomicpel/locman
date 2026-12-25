@@ -151,8 +151,29 @@ class XrayJsonParser {
   /// Вызывается и при разборе, и при сборке конфига (у старых сохранённых подписок).
   static List<Map> sanitize(List outbounds) => [
         for (final o in outbounds.whereType<Map>())
-          if (!_forbidden.contains(_str(o, 'protocol'))) _strip(o) as Map,
+          if (!_forbidden.contains(_str(o, 'protocol'))) flatten(_strip(o) as Map<String, dynamic>),
       ];
+
+  static const _flatProtocols = {'vless', 'vmess', 'trojan', 'shadowsocks', 'socks', 'http'};
+
+  /// Xray 26.12 не принимает «vnext» и «servers»: адрес и учётные данные лежат прямо в settings.
+  static Map<String, dynamic> flatten(Map<String, dynamic> o) {
+    final settings = o['settings'];
+    if (!_flatProtocols.contains(o['protocol']) || settings is! Map) return o;
+    final list = settings['vnext'] ?? settings['servers'];
+    if (list is! List || list.isEmpty || list.first is! Map) return o;
+    final server = Map<String, dynamic>.from(list.first as Map);
+    final users = server.remove('users');
+    return {
+      ...o,
+      'settings': <String, dynamic>{
+        for (final e in settings.entries)
+          if (e.key != 'vnext' && e.key != 'servers') e.key.toString(): e.value,
+        ...server,
+        if (users is List && users.isNotEmpty && users.first is Map) ...Map<String, dynamic>.from(users.first as Map),
+      },
+    };
+  }
 
   static const _forbidden = {'loopback', 'dns'};
   static const _insecureKeys = {'allowInsecure', 'allow_insecure', 'insecure', 'skip-cert-verify'};

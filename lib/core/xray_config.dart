@@ -375,7 +375,7 @@ class XrayConfig {
   static String? _nb(String? s) => (s == null || s.trim().isEmpty) ? null : s;
 
   static Map<String, dynamic> _outbound(ProxyNode n, {String? fp, bool mux = false}) {
-    final o = _baseOutbound(n, fp);
+    final o = XrayJsonParser.flatten(_baseOutbound(n, fp));
     if (!mux) return o;
     return {
       ...o,
