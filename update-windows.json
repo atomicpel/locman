@@ -1,15 +1,16 @@
 {
- "versionCode": 10908,
- "versionName": "1.9.8",
- "published": "2026-12-23",
+ "versionCode": 10909,
+ "versionName": "1.9.9",
+ "published": "2026-12-25",
  "notes": [
-  "Ядро Xray обновлено до v26.12.22 — автоматически, сразу после выхода. Что нового в ядре: https://github.com/XTLS/Xray-core/releases/tag/v26.12.22"
+  "Стабильность: резервная копия настроек и защита от сброса при повреждении файла",
+  "Меньше одновременных проверок узлов: ниже нагрузка, больше найденных серверов"
  ],
  "assets": {
   "windows-x64": {
-   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.8/Locman-1.9.8-windows-x64-setup.exe",
-   "sha256": "028b56d37ef0a12112f0cf93623879ef31ca538cb8fb4ce9b4f4a9b15743f997",
-   "size": 20875568
+   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.9/Locman-1.9.9-windows-x64-setup.exe",
+   "sha256": "7461634449dc832638d707d2c4fcd05ff1c3ba9003cc556dabdc3f096c7caa56",
+   "size": 20876596
   }
  }
 }

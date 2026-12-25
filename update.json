@@ -12,9 +12,9 @@
    "size": 29434599
   },
   "windows-x64": {
-   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.8/Locman-1.9.8-windows-x64-setup.exe",
-   "sha256": "028b56d37ef0a12112f0cf93623879ef31ca538cb8fb4ce9b4f4a9b15743f997",
-   "size": 20875568
+   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.9/Locman-1.9.9-windows-x64-setup.exe",
+   "sha256": "7461634449dc832638d707d2c4fcd05ff1c3ba9003cc556dabdc3f096c7caa56",
+   "size": 20876596
   },
   "win7-x64": {
    "url": "https://github.com/atomicpel/locman/releases/download/win7-v1.9.4/Locman-Lite-1.9.4-win7-x64-setup.exe",
