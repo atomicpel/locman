@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T20:05:22+00:00",
+ "generatedAt": "2026-12-30T06:43:23+00:00",
  "sources": [
   {
    "id": "zieng2-universal",
@@ -20,15 +20,15 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 19,
-   "secure": 19,
+   "nodes": 57,
+   "secure": 57,
    "protocols": {
-    "vless": 19
+    "vless": 57
    },
    "alive": 1.0,
-   "hash": "59c1721b16c52768",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "64ac2c81e80ecef4",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -47,19 +47,19 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 1897,
-   "secure": 1885,
+   "nodes": 2278,
+   "secure": 2264,
    "protocols": {
-    "ss": 588,
-    "vless": 1031,
-    "hysteria2": 16,
-    "vmess": 256,
-    "trojan": 6
+    "ss": 609,
+    "vless": 1432,
+    "vmess": 214,
+    "hysteria2": 15,
+    "trojan": 8
    },
    "alive": 1.0,
-   "hash": "d4beeea684db9ad0",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "60de9d377f092d36",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -79,15 +79,15 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 5,
-   "secure": 5,
+   "nodes": 55,
+   "secure": 55,
    "protocols": {
-    "vless": 5
+    "vless": 55
    },
-   "alive": 0.0,
-   "hash": "881632f3484a7681",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.89,
+   "hash": "12292f8963113745",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -113,9 +113,9 @@
     "vless": 5
    },
    "alive": 1.0,
-   "hash": "203be3c63fcf7813",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "a73556771118dcf5",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -138,9 +138,9 @@
    "secure": 0,
    "protocols": {},
    "alive": null,
-   "hash": "755ba705c93d831a",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "86ba53cc6c7fa131",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": "2026-12-29T20:05:22+00:00",
    "recommended": false
   },
@@ -164,7 +164,7 @@
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-22T00:45:11+00:00",
    "failingSince": "2026-12-22T14:15:32+00:00",
    "recommended": true
@@ -182,13 +182,13 @@
    ],
    "origin": "curated",
    "status": "dead",
-   "error": "вместо подписки веб-страница",
+   "error": "<urlopen error timed out>",
    "nodes": 0,
    "secure": 0,
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-23T23:09:42+00:00",
    "failingSince": "2026-12-23T23:09:42+00:00",
    "recommended": true
@@ -214,7 +214,7 @@
    },
    "alive": 0.75,
    "hash": "52b86a94e1cfcdf0",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-29T20:05:22+00:00",
    "failingSince": null,
    "recommended": true
@@ -232,13 +232,13 @@
    ],
    "origin": "curated",
    "status": "stale",
-   "error": "вместо подписки веб-страница",
+   "error": "<urlopen error timed out>",
    "nodes": 0,
    "secure": 0,
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-10T22:58:38+00:00",
    "failingSince": "2026-12-17T22:12:30+00:00",
    "recommended": false
@@ -259,15 +259,15 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 131,
-   "secure": 130,
+   "nodes": 1363,
+   "secure": 1360,
    "protocols": {
-    "vless": 131
+    "vless": 1363
    },
    "alive": 1.0,
-   "hash": "69156b1b945226a0",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "15f3e781cc260797",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -286,16 +286,17 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 111,
-   "secure": 111,
+   "nodes": 149,
+   "secure": 149,
    "protocols": {
-    "vless": 49,
-    "vmess": 62
+    "vless": 140,
+    "vmess": 2,
+    "trojan": 7
    },
    "alive": 1.0,
-   "hash": "a207c8447debe36e",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "6b3a3f389a40fb6a",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -314,16 +315,17 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 127,
-   "secure": 126,
+   "nodes": 205,
+   "secure": 201,
    "protocols": {
-    "vmess": 126,
-    "trojan": 1
+    "hysteria2": 2,
+    "vmess": 164,
+    "trojan": 39
    },
    "alive": 1.0,
-   "hash": "7ac5dcaca77f061e",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "e5e30a09ff3d3da9",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -347,7 +349,7 @@
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-22T00:45:11+00:00",
    "failingSince": "2026-12-22T14:15:32+00:00",
    "recommended": true
@@ -366,15 +368,15 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 1434,
-   "secure": 1399,
+   "nodes": 1443,
+   "secure": 1403,
    "protocols": {
-    "vless": 1434
+    "vless": 1443
    },
    "alive": 1.0,
-   "hash": "10e631d1cfa0ffc9",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "faaee1ca4a9bd891",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -397,7 +399,7 @@
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-23T23:09:42+00:00",
    "failingSince": "2026-12-23T23:09:42+00:00",
    "recommended": true
@@ -416,17 +418,17 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 10,
-   "secure": 3,
+   "nodes": 40,
+   "secure": 39,
    "protocols": {
+    "vless": 37,
     "trojan": 1,
-    "vless": 7,
     "hysteria2": 2
    },
-   "alive": 1.0,
-   "hash": "1309daa5a28053fb",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.97,
+   "hash": "3ce97c4d439040e1",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -449,7 +451,7 @@
    "protocols": {},
    "alive": null,
    "hash": null,
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-10T22:58:38+00:00",
    "failingSince": "2026-12-18T22:07:33+00:00",
    "recommended": false
@@ -469,15 +471,15 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 10,
-   "secure": 10,
+   "nodes": 55,
+   "secure": 55,
    "protocols": {
-    "vless": 10
+    "vless": 55
    },
-   "alive": 0.5,
-   "hash": "1d436ec38799f6a4",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.89,
+   "hash": "f434d3a51db3adaa",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -496,18 +498,18 @@
    "origin": "curated",
    "status": "ok",
    "error": null,
-   "nodes": 8352,
-   "secure": 8321,
+   "nodes": 8143,
+   "secure": 8113,
    "protocols": {
-    "vless": 7503,
-    "hysteria2": 46,
-    "vmess": 760,
-    "trojan": 43
+    "vless": 7314,
+    "hysteria2": 44,
+    "vmess": 744,
+    "trojan": 41
    },
    "alive": 0.95,
-   "hash": "838c999c62f23abf",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "f96d1553cc231f9a",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -537,7 +539,7 @@
    },
    "alive": 0.25,
    "hash": "f62f68e7f06f0f41",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-25T08:47:22+00:00",
    "failingSince": null,
    "recommended": false
@@ -556,17 +558,17 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 191,
-   "secure": 186,
+   "nodes": 144,
+   "secure": 139,
    "protocols": {
-    "vless": 174,
-    "ss": 11,
+    "vless": 128,
+    "ss": 10,
     "hysteria2": 6
    },
-   "alive": 0.33,
-   "hash": "634fd97996e1136d",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.65,
+   "hash": "673ae6c8fd1e6c78",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -587,14 +589,13 @@
    "nodes": 190,
    "secure": 190,
    "protocols": {
-    "ss": 140,
-    "vless": 49,
-    "vmess": 1
+    "ss": 154,
+    "vless": 36
    },
-   "alive": 0.95,
-   "hash": "ec3997dc7e742954",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T07:19:02+00:00",
+   "alive": 0.97,
+   "hash": "4c469e5e75d9ea8f",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -613,19 +614,18 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 474,
-   "secure": 434,
+   "nodes": 480,
+   "secure": 448,
    "protocols": {
-    "ss": 131,
-    "vless": 265,
-    "trojan": 17,
-    "vmess": 59,
-    "hysteria2": 2
+    "vless": 292,
+    "ss": 126,
+    "vmess": 53,
+    "trojan": 9
    },
    "alive": 1.0,
-   "hash": "1d4aeb5e1623a8ea",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "1ab691b610b513f2",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -650,10 +650,10 @@
     "trojan": 1,
     "ss": 1
    },
-   "alive": 0.57,
-   "hash": "2b24fc73f7fb5bee",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.62,
+   "hash": "79e0f759fc28cb6c",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -672,17 +672,18 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 257,
-   "secure": 254,
+   "nodes": 438,
+   "secure": 437,
    "protocols": {
-    "vless": 142,
-    "vmess": 55,
-    "ss": 60
+    "vless": 347,
+    "vmess": 19,
+    "ss": 67,
+    "trojan": 5
    },
    "alive": 0.9,
-   "hash": "8d1ef0e9d3b8aea4",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "9a94e855f0f6d19f",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -701,18 +702,18 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 1601,
-   "secure": 1550,
+   "nodes": 1614,
+   "secure": 1557,
    "protocols": {
-    "ss": 404,
-    "trojan": 109,
+    "ss": 409,
+    "trojan": 108,
     "vless": 113,
-    "vmess": 975
+    "vmess": 984
    },
    "alive": 1.0,
-   "hash": "63c250dce45aa5dd",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "50973d7df9b08dd4",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -736,10 +737,10 @@
    "protocols": {
     "vless": 30
    },
-   "alive": 0.96,
-   "hash": "136d21490df54bf7",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 1.0,
+   "hash": "8231e4c57dfcbcf7",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -758,18 +759,18 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 387,
-   "secure": 372,
+   "nodes": 597,
+   "secure": 585,
    "protocols": {
-    "vless": 225,
-    "ss": 140,
     "hysteria2": 21,
-    "vmess": 1
+    "vless": 420,
+    "ss": 154,
+    "trojan": 2
    },
-   "alive": 0.97,
-   "hash": "a103eff62c826635",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.95,
+   "hash": "8ab1dbd477c29a56",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -794,9 +795,9 @@
     "vless": 130
    },
    "alive": 0.22,
-   "hash": "aaf7cec0d6084bbe",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "4d75eb28a70433b4",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -815,16 +816,16 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 229,
-   "secure": 213,
+   "nodes": 258,
+   "secure": 243,
    "protocols": {
-    "vless": 217,
+    "vless": 246,
     "hysteria2": 12
    },
    "alive": 1.0,
-   "hash": "8c59bb7b4b7cdbde",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "b27872859c48747f",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -843,46 +844,17 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 1397,
-   "secure": 1394,
+   "nodes": 1208,
+   "secure": 1204,
    "protocols": {
-    "vmess": 1397
+    "vmess": 1208
    },
    "alive": 1.0,
-   "hash": "4029d5be21b28445",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "ee3f7c1857e7c18b",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
-  },
-  {
-   "id": "found-b861749f43",
-   "title": "Leechuihui · all.base64.txt",
-   "author": "Leechuihui",
-   "homepage": "https://github.com/Leechuihui/FreeHarbor",
-   "license": "MIT",
-   "description": "Найден поиском по GitHub: all.base64.txt. FreeHarbor — Free VPN node subscriptions, auto-updated every 3h, verified with real egress checks. Bilingual guides. 永久免",
-   "mode": "any",
-   "mirrors": [
-    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt",
-    "https://cdn.jsdelivr.net/gh/Leechuihui/FreeHarbor@main/sub/all.base64.txt"
-   ],
-   "origin": "found",
-   "status": "ok",
-   "error": null,
-   "nodes": 40,
-   "secure": 39,
-   "protocols": {
-    "vmess": 28,
-    "vless": 11,
-    "trojan": 1
-   },
-   "alive": 1.0,
-   "hash": "619ee202230d75d9",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
-   "failingSince": null,
-   "recommended": false
   },
   {
    "id": "found-9e84285d3b",
@@ -899,15 +871,15 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 24,
-   "secure": 24,
+   "nodes": 59,
+   "secure": 59,
    "protocols": {
-    "vless": 24
+    "vless": 59
    },
    "alive": 1.0,
-   "hash": "7010c2f017caebfe",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "b21bf1f0af3dcdba",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -932,9 +904,9 @@
     "vless": 313,
     "hysteria2": 3
    },
-   "alive": 0.4,
+   "alive": 0.55,
    "hash": "12b012796a8c6409",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-23T13:58:10+00:00",
    "failingSince": null,
    "recommended": false
@@ -962,7 +934,7 @@
    },
    "alive": 0.23,
    "hash": "3982c133c4cfb984",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-23T13:58:10+00:00",
    "failingSince": null,
    "recommended": false
@@ -982,15 +954,15 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 35,
-   "secure": 32,
+   "nodes": 37,
+   "secure": 36,
    "protocols": {
-    "ss": 35
+    "ss": 37
    },
-   "alive": 1.0,
-   "hash": "4b330b833423d7c8",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.96,
+   "hash": "89320a53840dea25",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -1014,9 +986,9 @@
    "protocols": {
     "vless": 21054
    },
-   "alive": 0.15,
+   "alive": 0.28,
    "hash": "2b540eb40d1985eb",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-25T08:47:22+00:00",
    "failingSince": null,
    "recommended": false
@@ -1036,15 +1008,15 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 2442,
-   "secure": 2309,
+   "nodes": 2187,
+   "secure": 2050,
    "protocols": {
-    "vmess": 2442
+    "vmess": 2187
    },
-   "alive": 0.97,
-   "hash": "1d117050331e75c2",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 1.0,
+   "hash": "85d4da77264fd965",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -1064,18 +1036,17 @@
    "status": "ok",
    "error": null,
    "nodes": 300,
-   "secure": 296,
+   "secure": 299,
    "protocols": {
-    "ss": 231,
-    "hysteria2": 6,
-    "trojan": 2,
-    "vmess": 43,
-    "vless": 18
+    "ss": 261,
+    "trojan": 4,
+    "vmess": 20,
+    "vless": 15
    },
    "alive": 1.0,
-   "hash": "c5ecd825253980d8",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "ee6721aac22c091c",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
   },
@@ -1094,47 +1065,21 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 1360,
-   "secure": 1358,
+   "nodes": 1517,
+   "secure": 1515,
    "protocols": {
-    "vless": 989,
-    "trojan": 35,
+    "vless": 1144,
+    "hysteria2": 2,
+    "trojan": 34,
     "vmess": 328,
-    "ss": 8
+    "ss": 9
    },
    "alive": 1.0,
-   "hash": "d2b266a9635765e5",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "c82904370c661312",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
-  },
-  {
-   "id": "found-66b446a09b",
-   "title": "Leechuihui · vmess.txt",
-   "author": "Leechuihui",
-   "homepage": "https://github.com/Leechuihui/FreeHarbor",
-   "license": "MIT",
-   "description": "Найден поиском по GitHub: vmess.txt. FreeHarbor — Free VPN node subscriptions, auto-updated every 3h, verified with real egress checks. Bilingual guides. 永久免",
-   "mode": "any",
-   "mirrors": [
-    "https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/vmess.txt",
-    "https://cdn.jsdelivr.net/gh/Leechuihui/FreeHarbor@main/sub/vmess.txt"
-   ],
-   "origin": "found",
-   "status": "ok",
-   "error": null,
-   "nodes": 28,
-   "secure": 28,
-   "protocols": {
-    "vmess": 28
-   },
-   "alive": 1.0,
-   "hash": "23a69175e502beb1",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
-   "failingSince": null,
-   "recommended": false
   },
   {
    "id": "found-3f971b1d54",
@@ -1151,19 +1096,19 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 6631,
-   "secure": 5767,
+   "nodes": 7934,
+   "secure": 7028,
    "protocols": {
-    "vless": 3969,
-    "vmess": 1055,
-    "trojan": 193,
-    "ss": 1311,
-    "hysteria2": 103
+    "vless": 5257,
+    "vmess": 1018,
+    "trojan": 221,
+    "hysteria2": 103,
+    "ss": 1335
    },
-   "alive": 0.68,
-   "hash": "0bd1edf6a21ab4a2",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.75,
+   "hash": "bf0ad44f7b215cd3",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -1182,45 +1127,15 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 975,
-   "secure": 975,
+   "nodes": 984,
+   "secure": 983,
    "protocols": {
-    "vmess": 975
+    "vmess": 984
    },
    "alive": 1.0,
-   "hash": "fea84a01f90e8fe4",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
-   "failingSince": null,
-   "recommended": false
-  },
-  {
-   "id": "found-6821ce6f3b",
-   "title": "whoahaow · bypass-6.txt",
-   "author": "whoahaow",
-   "homepage": "https://github.com/whoahaow/rjsxrd",
-   "license": "MIT",
-   "description": "Найден поиском по GitHub: bypass-6.txt. Обход блокировок. Обход белых списков. Обход белого списка.",
-   "mode": "white",
-   "mirrors": [
-    "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-6.txt",
-    "https://cdn.jsdelivr.net/gh/whoahaow/rjsxrd@main/githubmirror/bypass/bypass-6.txt"
-   ],
-   "origin": "found",
-   "status": "ok",
-   "error": null,
-   "nodes": 300,
-   "secure": 300,
-   "protocols": {
-    "vless": 156,
-    "ss": 139,
-    "hysteria2": 3,
-    "trojan": 2
-   },
-   "alive": 0.97,
-   "hash": "7210d22bd314a06c",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "99f373c39df3a93f",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
@@ -1239,76 +1154,20 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 1345,
-   "secure": 1328,
+   "nodes": 3686,
+   "secure": 3664,
    "protocols": {
-    "vless": 374,
-    "ss": 485,
-    "vmess": 486
+    "ss": 1387,
+    "vless": 1117,
+    "vmess": 1177,
+    "trojan": 5
    },
    "alive": 1.0,
-   "hash": "952258d368dd81c3",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "04546476319120e3",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": true
-  },
-  {
-   "id": "found-34bf9be1ad",
-   "title": "Subzio · 20261220T080332Z-1797753812-50599615266",
-   "author": "Subzio",
-   "homepage": "https://github.com/Subzio/subzio",
-   "license": "не указана",
-   "description": "Найден поиском по GitHub: 20261220T080332Z-1797753812-50599615266-1.txt. Коллекция бесплатных прокси-ключей Vless, XHTTP, Hysteria2, Trojan без российских серверов. Списки собираются из источни",
-   "mode": "white",
-   "mirrors": [
-    "https://raw.githubusercontent.com/Subzio/subzio/main/WHITE_LIST_PROXY_COLLECTION/20261220T080332Z-1797753812-50599615266-1.txt",
-    "https://cdn.jsdelivr.net/gh/Subzio/subzio@main/WHITE_LIST_PROXY_COLLECTION/20261220T080332Z-1797753812-50599615266-1.txt"
-   ],
-   "origin": "found",
-   "status": "ok",
-   "error": null,
-   "nodes": 4090,
-   "secure": 4089,
-   "protocols": {
-    "vless": 3968,
-    "hysteria2": 3,
-    "vmess": 108,
-    "trojan": 11
-   },
-   "alive": 1.0,
-   "hash": "a8c1c5c7ef1bbae0",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T07:19:02+00:00",
-   "failingSince": null,
-   "recommended": true
-  },
-  {
-   "id": "found-68fbec3474",
-   "title": "wlunlocker · whitelist_all.txt",
-   "author": "wlunlocker",
-   "homepage": "https://github.com/wlunlocker/vpn-configs",
-   "license": "не указана",
-   "description": "Найден поиском по GitHub: whitelist_all.txt. Проект для свободного доступа к ресурсам интернета. Здесь я собираю и фильтрую актуальные VPN-конфигурации, чтобы вы мог",
-   "mode": "white",
-   "mirrors": [
-    "https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/whitelist_all.txt",
-    "https://cdn.jsdelivr.net/gh/wlunlocker/vpn-configs@main/whitelist_all.txt"
-   ],
-   "origin": "found",
-   "status": "ok",
-   "error": null,
-   "nodes": 583,
-   "secure": 580,
-   "protocols": {
-    "vless": 583
-   },
-   "alive": 0.17,
-   "hash": "46db30432b455be5",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
-   "failingSince": null,
-   "recommended": false
   },
   {
    "id": "found-fdd2dba683",
@@ -1333,9 +1192,9 @@
     "trojan": 18,
     "vmess": 227
    },
-   "alive": 0.95,
+   "alive": 0.97,
    "hash": "5c534f5aa521d83f",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
    "changedAt": "2026-12-29T20:05:22+00:00",
    "failingSince": null,
    "recommended": false
@@ -1355,48 +1214,186 @@
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 35,
-   "secure": 35,
+   "nodes": 39,
+   "secure": 39,
    "protocols": {
-    "vless": 30,
+    "vless": 34,
     "vmess": 1,
     "hysteria2": 4
    },
-   "alive": 0.86,
-   "hash": "b2d579df0ed6d3d8",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "alive": 0.85,
+   "hash": "11d589a3cbe76921",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   },
   {
-   "id": "found-1b8e1a77bd",
-   "title": "looomix · AllProtocols.b64.txt",
-   "author": "looomix",
-   "homepage": "https://github.com/looomix/Node-Configs",
-   "license": "не указана",
-   "description": "Найден поиском по GitHub: AllProtocols.b64.txt. Automatically scrapes public proxy nodes, classifies them by protocol, and generates ready-to-subscribe Clash (mihomo) a",
-   "mode": "any",
+   "id": "found-78cc9a03ee",
+   "title": "whoahaow · bypass-3.txt",
+   "author": "whoahaow",
+   "homepage": "https://github.com/whoahaow/rjsxrd",
+   "license": "MIT",
+   "description": "Найден поиском по GitHub: bypass-3.txt. Обход блокировок. Обход белых списков. Обход белого списка.",
+   "mode": "white",
    "mirrors": [
-    "https://raw.githubusercontent.com/looomix/Node-Configs/main/configs/protocols/AllProtocols.b64.txt",
-    "https://cdn.jsdelivr.net/gh/looomix/Node-Configs@main/configs/protocols/AllProtocols.b64.txt"
+    "https://raw.githubusercontent.com/whoahaow/rjsxrd/main/githubmirror/bypass/bypass-3.txt",
+    "https://cdn.jsdelivr.net/gh/whoahaow/rjsxrd@main/githubmirror/bypass/bypass-3.txt"
    ],
    "origin": "found",
    "status": "ok",
    "error": null,
-   "nodes": 7724,
-   "secure": 7463,
+   "nodes": 300,
+   "secure": 288,
    "protocols": {
-    "hysteria2": 40,
-    "ss": 2056,
-    "trojan": 24,
-    "vless": 3162,
-    "vmess": 2442
+    "vmess": 186,
+    "vless": 114
    },
    "alive": 1.0,
-   "hash": "0ef89d1b19462ed9",
-   "checkedAt": "2026-12-29T20:05:22+00:00",
-   "changedAt": "2026-12-29T20:05:22+00:00",
+   "hash": "131d4c917a8a53e6",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
+   "failingSince": null,
+   "recommended": false
+  },
+  {
+   "id": "found-2a87bd38c8",
+   "title": "histeenn · 1.txt",
+   "author": "histeenn",
+   "homepage": "https://github.com/histeenn/VLESS-PO-GRIBI",
+   "license": "MIT",
+   "description": "Найден поиском по GitHub: 1.txt. VLESS ПО ГРИБЫ🍄",
+   "mode": "any",
+   "mirrors": [
+    "https://raw.githubusercontent.com/histeenn/VLESS-PO-GRIBI/main/deploy/subscriptions/1.txt",
+    "https://cdn.jsdelivr.net/gh/histeenn/VLESS-PO-GRIBI@main/deploy/subscriptions/1.txt"
+   ],
+   "origin": "found",
+   "status": "ok",
+   "error": null,
+   "nodes": 200,
+   "secure": 200,
+   "protocols": {
+    "vless": 23,
+    "ss": 177
+   },
+   "alive": 1.0,
+   "hash": "d7e176fb64d20391",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
+   "failingSince": null,
+   "recommended": false
+  },
+  {
+   "id": "found-53425d9647",
+   "title": "wlunlocker · whitelist_cidr2_ru.txt",
+   "author": "wlunlocker",
+   "homepage": "https://github.com/wlunlocker/vpn-configs",
+   "license": "не указана",
+   "description": "Найден поиском по GitHub: whitelist_cidr2_ru.txt. Проект для свободного доступа к ресурсам интернета. Здесь я собираю и фильтрую актуальные VPN-конфигурации, чтобы вы мог",
+   "mode": "white",
+   "mirrors": [
+    "https://raw.githubusercontent.com/wlunlocker/vpn-configs/main/whitelist_cidr2_ru.txt",
+    "https://cdn.jsdelivr.net/gh/wlunlocker/vpn-configs@main/whitelist_cidr2_ru.txt"
+   ],
+   "origin": "found",
+   "status": "ok",
+   "error": null,
+   "nodes": 129,
+   "secure": 128,
+   "protocols": {
+    "vless": 129
+   },
+   "alive": 0.16,
+   "hash": "0160769100330048",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
+   "failingSince": null,
+   "recommended": false
+  },
+  {
+   "id": "found-c2e64b9ac7",
+   "title": "Subzio · 20261226T054752Z-1798264072-51905015674",
+   "author": "Subzio",
+   "homepage": "https://github.com/Subzio/subzio",
+   "license": "не указана",
+   "description": "Найден поиском по GitHub: 20261226T054752Z-1798264072-51905015674-1.txt. Коллекция бесплатных прокси-ключей Vless, XHTTP, Hysteria2, Trojan без российских серверов. Списки собираются из источни",
+   "mode": "white",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Subzio/subzio/main/WHITE_LIST_PROXY_COLLECTION/20261226T054752Z-1798264072-51905015674-1.txt",
+    "https://cdn.jsdelivr.net/gh/Subzio/subzio@main/WHITE_LIST_PROXY_COLLECTION/20261226T054752Z-1798264072-51905015674-1.txt"
+   ],
+   "origin": "found",
+   "status": "ok",
+   "error": null,
+   "nodes": 5183,
+   "secure": 5171,
+   "protocols": {
+    "vless": 4956,
+    "hysteria2": 22,
+    "vmess": 193,
+    "trojan": 12
+   },
+   "alive": 1.0,
+   "hash": "8bb3cf8bd5e8b7b7",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
+   "failingSince": null,
+   "recommended": true
+  },
+  {
+   "id": "found-ceb0c9f14d",
+   "title": "slxkware · White Vless.txt",
+   "author": "slxkware",
+   "homepage": "https://github.com/slxkware/Vless-list",
+   "license": "не указана",
+   "description": "Найден поиском по GitHub: White Vless.txt. ⭐Free VLESS configs for Russia • Auto-updated every 2h⭐",
+   "mode": "white",
+   "mirrors": [
+    "https://raw.githubusercontent.com/slxkware/Vless-list/main/White%20Vless.txt",
+    "https://cdn.jsdelivr.net/gh/slxkware/Vless-list@main/White%20Vless.txt"
+   ],
+   "origin": "found",
+   "status": "ok",
+   "error": null,
+   "nodes": 30,
+   "secure": 30,
+   "protocols": {
+    "vless": 30
+   },
+   "alive": 0.9,
+   "hash": "4ae744562002690a",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
+   "failingSince": null,
+   "recommended": false
+  },
+  {
+   "id": "found-763a44b90d",
+   "title": "YawStar · proxy_configs_deduplicated.txt",
+   "author": "YawStar",
+   "homepage": "https://github.com/YawStar/Proxy-Hunter",
+   "license": "MIT",
+   "description": "Найден поиском по GitHub: proxy_configs_deduplicated.txt. Aggregates multi-protocol configs from Telegram, base64 subs, & SSCONF. Integrated Xray & Sing-box core's for real-time ",
+   "mode": "any",
+   "mirrors": [
+    "https://raw.githubusercontent.com/YawStar/Proxy-Hunter/main/configs/proxy_configs_deduplicated.txt",
+    "https://cdn.jsdelivr.net/gh/YawStar/Proxy-Hunter@main/configs/proxy_configs_deduplicated.txt"
+   ],
+   "origin": "found",
+   "status": "ok",
+   "error": null,
+   "nodes": 304,
+   "secure": 296,
+   "protocols": {
+    "ss": 201,
+    "vless": 54,
+    "vmess": 49
+   },
+   "alive": 1.0,
+   "hash": "9e45b1ea5e96a347",
+   "checkedAt": "2026-12-30T06:43:23+00:00",
+   "changedAt": "2026-12-30T06:43:23+00:00",
    "failingSince": null,
    "recommended": false
   }
