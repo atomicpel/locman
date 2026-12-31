@@ -1,1 +1,1 @@
-Исправлено: VLESS, VMess, Trojan и Shadowsocks снова работают с новым ядром Xray
+Ядро Xray обновлено до v26.12.31 — автоматически, сразу после выхода. Что нового в ядре: https://github.com/XTLS/Xray-core/releases/tag/v26.12.31
