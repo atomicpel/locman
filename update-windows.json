@@ -1,15 +1,15 @@
 {
- "versionCode": 10910,
- "versionName": "1.9.10",
- "published": "2026-12-25",
+ "versionCode": 10911,
+ "versionName": "1.9.11",
+ "published": "2026-12-31",
  "notes": [
-  "Исправлено: VLESS, VMess, Trojan и Shadowsocks снова работают с новым ядром Xray"
+  "Ядро Xray обновлено до v26.12.31 — автоматически, сразу после выхода. Что нового в ядре: https://github.com/XTLS/Xray-core/releases/tag/v26.12.31"
  ],
  "assets": {
   "windows-x64": {
-   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.10/Locman-1.9.10-windows-x64-setup.exe",
-   "sha256": "534547edda18457115dd712c30fa1c7aec9d299dec7bf2d2e5c65e95d0d6519b",
-   "size": 20875655
+   "url": "https://github.com/atomicpel/locman/releases/download/windows-v1.9.11/Locman-1.9.11-windows-x64-setup.exe",
+   "sha256": "6194c4efe10b528107e2b3d0f193802666e90a2bc830e0b439581e038f4b2bc4",
+   "size": 20990735
   }
  }
 }
